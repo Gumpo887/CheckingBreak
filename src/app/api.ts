@@ -1,5 +1,10 @@
 import type { AppState } from './types';
 
+interface AdminResetResponse {
+  message: string;
+  state: AppState;
+}
+
 async function request<T>(input: RequestInfo, init?: RequestInit): Promise<T> {
   const response = await fetch(input, {
     ...init,
@@ -38,5 +43,12 @@ export function runCoffeeBreak(presentIds: string[]) {
   return request<AppState>('/api/breaks', {
     method: 'POST',
     body: JSON.stringify({ presentIds }),
+  });
+}
+
+export function adminReset(key: string) {
+  return request<AdminResetResponse>('/api/admin/reset', {
+    method: 'POST',
+    body: JSON.stringify({ key }),
   });
 }

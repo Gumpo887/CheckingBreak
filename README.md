@@ -48,3 +48,7 @@ Si ejecutas la app sin `DATABASE_URL`, cae al almacenamiento local en `data/stor
 - Con Postgres y `DATABASE_URL`: `npm run reset:data`
 
 El script vacia pausas, historial y asistentes, dejando la app completamente limpia.
+
+## Reset administrativo
+
+La aplicacion soporta un reseteo administrativo protegido por una clave configurada mediante variable de entorno.

@@ -14,6 +14,7 @@ const dataFile = path.join(dataDir, 'store.json');
 const distDir = path.join(__dirname, 'dist');
 const port = Number(process.env.PORT || 3001);
 const databaseUrl = process.env.DATABASE_URL;
+const adminResetKey = process.env.ADMIN_RESET_KEY;
 const useDatabase = Boolean(databaseUrl);
 
 const pool = useDatabase
@@ -252,6 +253,18 @@ async function insertBreak(record) {
   await writeFileStore(store);
 }
 
+async function resetStore() {
+  if (useDatabase) {
+    await pool.query('TRUNCATE TABLE break_attendees, breaks, attendees RESTART IDENTITY CASCADE');
+    return;
+  }
+
+  await writeFileStore({
+    attendees: [],
+    breaks: [],
+  });
+}
+
 function formatDate(isoDate) {
   return new Intl.DateTimeFormat('es-ES', {
     day: 'numeric',
@@ -412,6 +425,27 @@ async function handleApi(request, response) {
   if (request.method === 'GET' && url.pathname === '/api/state') {
     const store = await readStore();
     sendJson(response, 200, deriveState(store));
+    return true;
+  }
+
+  if (request.method === 'POST' && url.pathname === '/api/admin/reset') {
+    if (!adminResetKey) {
+      sendJson(response, 404, { message: 'Reset administrativo no configurado.' });
+      return true;
+    }
+
+    const body = await parseBody(request);
+    if (String(body.key || '') !== adminResetKey) {
+      sendJson(response, 403, { message: 'Clave de reset invalida.' });
+      return true;
+    }
+
+    await resetStore();
+    const store = await readStore();
+    sendJson(response, 200, {
+      message: 'Datos reiniciados correctamente.',
+      state: deriveState(store),
+    });
     return true;
   }
 

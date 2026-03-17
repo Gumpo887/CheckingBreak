@@ -6,6 +6,7 @@ import {
   type ReactNode,
 } from 'react';
 import {
+  adminReset,
   createAttendee,
   deleteAttendee,
   fetchState,
@@ -21,6 +22,7 @@ interface CoffeeBreakContextValue {
   addAttendee: (name: string) => Promise<void>;
   removeAttendee: (attendeeId: string) => Promise<void>;
   startBreak: (presentIds: string[]) => Promise<void>;
+  resetAllData: (key: string) => Promise<void>;
 }
 
 const CoffeeBreakContext = createContext<CoffeeBreakContextValue | null>(null);
@@ -91,6 +93,19 @@ export function CoffeeBreakProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  const resetAllDataAction = async (key: string) => {
+    try {
+      const response = await adminReset(key);
+      setState(response.state);
+      setError(null);
+    } catch (caughtError) {
+      const message =
+        caughtError instanceof Error ? caughtError.message : 'No se han podido reiniciar los datos.';
+      setError(message);
+      throw caughtError;
+    }
+  };
+
   const value = {
     state,
     loading,
@@ -99,6 +114,7 @@ export function CoffeeBreakProvider({ children }: { children: ReactNode }) {
     addAttendee: addAttendeeAction,
     removeAttendee: removeAttendeeAction,
     startBreak: startBreakAction,
+    resetAllData: resetAllDataAction,
   };
 
   return (
