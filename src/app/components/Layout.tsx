@@ -19,7 +19,7 @@ export function Layout() {
       <div className="lg:hidden fixed top-0 left-0 right-0 bg-sidebar border-b border-sidebar-border z-50 px-4 py-3">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-xl text-primary">CheckingBreak</h1>
+            <h1 className="text-xl text-primary">CheckingBreak ☕</h1>
           </div>
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -46,7 +46,7 @@ export function Layout() {
         `}
       >
         <div className="p-6 border-b border-sidebar-border">
-          <h1 className="text-2xl text-primary">CheckingBreak</h1>
+          <h1 className="text-2xl text-primary">CheckingBreak ☕</h1>
           <p className="text-sm text-muted-foreground mt-1">
             El sistema oficial de justicia cafetera
           </p>

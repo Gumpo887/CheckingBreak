@@ -1,35 +1,4 @@
 {
-  "attendees": [
-    {
-      "id": "c8bb25c6-5b45-459c-bfa6-68bca2f6e62d",
-      "name": "Carlos Mendoza",
-      "avatar": "CM",
-      "createdAt": "2026-03-17T21:55:16.459Z"
-    },
-    {
-      "id": "f1c602ae-58a9-4333-a215-1b45a31fb637",
-      "name": "Ana Garcia",
-      "avatar": "AG",
-      "createdAt": "2026-03-17T21:55:16.460Z"
-    },
-    {
-      "id": "69fa0d45-701a-480c-ab38-dc605ac07620",
-      "name": "Luis Torres",
-      "avatar": "LT",
-      "createdAt": "2026-03-17T21:55:16.460Z"
-    },
-    {
-      "id": "eaca4485-b75f-4007-a9be-578d238e0791",
-      "name": "Maria Silva",
-      "avatar": "MS",
-      "createdAt": "2026-03-17T21:55:16.460Z"
-    },
-    {
-      "id": "2d207842-b4ac-44bf-ae00-24cc041ae6b2",
-      "name": "Roberto Lopez",
-      "avatar": "RL",
-      "createdAt": "2026-03-17T21:55:16.460Z"
-    }
-  ],
+  "attendees": [],
   "breaks": []
 }

@@ -16,14 +16,6 @@ const port = Number(process.env.PORT || 3001);
 const databaseUrl = process.env.DATABASE_URL;
 const useDatabase = Boolean(databaseUrl);
 
-const seedAttendees = [
-  'Carlos Mendoza',
-  'Ana Garcia',
-  'Luis Torres',
-  'Maria Silva',
-  'Roberto Lopez',
-];
-
 const pool = useDatabase
   ? new Pool({
       connectionString: databaseUrl,
@@ -56,7 +48,7 @@ async function ensureFileStore() {
     await fs.access(dataFile);
   } catch {
     const initialStore = {
-      attendees: seedAttendees.map(createAttendee),
+      attendees: [],
       breaks: [],
     };
     await fs.writeFile(dataFile, JSON.stringify(initialStore, null, 2));
@@ -67,11 +59,6 @@ async function readFileStore() {
   await ensureFileStore();
   const raw = await fs.readFile(dataFile, 'utf8');
   const store = JSON.parse(raw);
-
-  if (store.attendees.length === 0 && store.breaks.length === 0) {
-    store.attendees = seedAttendees.map(createAttendee);
-    await writeFileStore(store);
-  }
 
   return store;
 }
@@ -109,20 +96,6 @@ async function ensureDatabase() {
       PRIMARY KEY (break_id, attendee_id)
     )
   `);
-
-  const { rows } = await pool.query('SELECT COUNT(*)::int AS count FROM attendees');
-  if (rows[0]?.count === 0) {
-    for (const name of seedAttendees) {
-      const attendee = createAttendee(name);
-      await pool.query(
-        `
-          INSERT INTO attendees (id, name, avatar, created_at)
-          VALUES ($1, $2, $3, $4)
-        `,
-        [attendee.id, attendee.name, attendee.avatar, attendee.createdAt]
-      );
-    }
-  }
 }
 
 async function readDatabaseStore() {

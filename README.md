@@ -41,3 +41,10 @@ Configuracion equivalente:
 En Render la app debe usar Postgres. El servidor detecta `DATABASE_URL` y crea las tablas necesarias automaticamente al arrancar.
 
 Si ejecutas la app sin `DATABASE_URL`, cae al almacenamiento local en `data/store.json` para desarrollo.
+
+## Reset de datos
+
+- Local sin base de datos: `npm run reset:data`
+- Con Postgres y `DATABASE_URL`: `npm run reset:data`
+
+El script vacia pausas, historial y asistentes, dejando la app completamente limpia.

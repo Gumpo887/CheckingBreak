@@ -38,7 +38,7 @@ export function Dashboard() {
     <div className="p-4 sm:p-6 md:p-8">
       <div className="mx-auto max-w-6xl">
         <div className="mb-6 md:mb-8">
-          <h1 className="mb-2 text-3xl sm:text-4xl">CheckingBreak</h1>
+          <h1 className="mb-2 text-3xl sm:text-4xl">CheckingBreak ☕</h1>
           <p className="text-base text-muted-foreground sm:text-lg">
             El sistema compartido de justicia cafetera
           </p>

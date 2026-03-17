@@ -10,6 +10,7 @@
     "build": "vite build",
     "dev": "vite",
     "dev:api": "node server.mjs",
+    "reset:data": "node scripts/reset-data.mjs",
     "start": "node server.mjs"
   },
   "dependencies": {
